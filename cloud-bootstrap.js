@@ -80,6 +80,9 @@
     }
     if (familyData.preferences) {
       state.mode = familyData.preferences.mode; state.target = familyData.preferences.daily_target;
+      state.targetUnit = familyData.preferences.target_unit || 'items'; state.planStyle = familyData.preferences.plan_style || 'repeat';
+      state.juzStart = familyData.preferences.juz_start || 1; state.planKind = familyData.preferences.plan_kind || 'auto';
+      state.selected = familyData.preferences.selected_items || [];
       state.reminder = familyData.preferences.reminder_enabled;
     }
     window.MorajaatnaFamilyInfo = familyData.membership.families;

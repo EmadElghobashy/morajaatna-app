@@ -38,7 +38,7 @@
       const [membersResult, progressResult, settingsResult] = await Promise.all([
         client.from('family_members').select('user_id,display_name,joined_at').eq('family_id', id).order('joined_at'),
         client.from('review_progress').select('user_id,mode,item_number,completed,completed_at').eq('family_id', id),
-        client.from('member_settings').select('mode,daily_target,reminder_enabled,reminder_time').eq('user_id', userId).maybeSingle()
+        client.from('member_settings').select('mode,daily_target,target_unit,plan_style,juz_start,plan_kind,selected_items,reminder_enabled,reminder_time').eq('user_id', userId).maybeSingle()
       ]);
       if (membersResult.error) throw membersResult.error;
       if (progressResult.error) throw progressResult.error;
@@ -55,7 +55,7 @@
     },
     async savePreferences(userId, values) {
       if (!familyId) throw new Error('الحساب غير مرتبط بأسرة بعد');
-      const { error } = await client.from('member_settings').upsert({ user_id: userId, family_id: familyId, mode: values.mode, daily_target: values.target, reminder_enabled: values.reminder, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+      const { error } = await client.from('member_settings').upsert({ user_id: userId, family_id: familyId, mode: values.mode, daily_target: values.target, target_unit: values.targetUnit, plan_style: values.planStyle, juz_start: values.juzStart, plan_kind: values.planKind, selected_items: values.selected || [], reminder_enabled: values.reminder, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
       if (error) throw error;
     },
     subscribe(family, onChange) {
