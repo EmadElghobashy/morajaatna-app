@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123b32"><meta name="description" content="مراجعتنا — وردك اليومي ومتابعة مراجعة القرآن لك ولأسرتك">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cloud.css">
+  <title>مراجعتنا | مراجعة القرآن للأسرة</title>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#home"><span class="brand-mark">م</span><span><b>مراجعتنا</b><small>ورد يجمعنا</small></span></a>
+    <div class="side-label">القائمة</div>
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      <button class="nav-item active" data-page="home"><span>⌂</span> الرئيسية</button>
+      <button class="nav-item" data-page="review"><span>▤</span> المراجعة</button>
+      <button class="nav-item" data-page="history"><span>◷</span> سجل الإنجاز</button>
+      <button class="nav-item" data-page="family"><span>♡</span> أسرتنا</button>
+    </nav>
+    <div class="side-quote"><span>❝</span><p>خير الأعمال أدومها وإن قل</p><small>خطوة كل يوم تصنع فرقًا</small></div>
+    <button class="nav-item settings-link" data-page="settings"><span>⚙</span> الإعدادات</button>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="mobile-brand"><span class="brand-mark">م</span><b>مراجعتنا</b></div><div class="date-line" id="todayDate"></div><div class="profile-wrap"><button id="profileButton" class="profile-button"><span class="avatar" id="avatar">م</span><span class="profile-name" id="profileName">أنا</span><span class="chevron">⌄</span></button><div class="profile-menu hidden" id="profileMenu"></div></div></header>
+    <section id="view"></section>
+  </main>
+  <nav class="mobile-nav"><button class="active" data-page="home"><span>⌂</span>الرئيسية</button><button data-page="review"><span>▤</span>المراجعة</button><button data-page="history"><span>◷</span>السجل</button><button data-page="family"><span>♡</span>الأسرة</button></nav>
+</div>
+<dialog id="modal"><form method="dialog" class="modal-card"><button class="close" aria-label="إغلاق">×</button><div id="modalContent"></div></form></dialog>
+  <div class="toast" id="toast"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="cloud-config.js"></script><script src="cloud.js"></script><script src="app.js"></script><script src="cloud-bootstrap.js"></script>
+</body></html>
