@@ -78,6 +78,13 @@
         state.history[row.user_id][date].push({ mode: row.mode, n: row.item_number });
       }
     }
+    if (familyData.events?.length) {
+      state.history = {};
+      for (const row of familyData.events) {
+        (state.history[row.user_id] || (state.history[row.user_id] = {}))[row.reviewed_on] ||= [];
+        state.history[row.user_id][row.reviewed_on].push({ mode: row.mode, n: row.item_number });
+      }
+    }
     if (familyData.preferences) {
       state.mode = familyData.preferences.mode; state.target = familyData.preferences.daily_target;
       state.targetUnit = familyData.preferences.target_unit || 'items'; state.planStyle = familyData.preferences.plan_style || 'repeat';
